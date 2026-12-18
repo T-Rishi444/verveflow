@@ -1,0 +1,22 @@
+{
+  "name": "mint-workflow-engine",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@mint/shared && npm run build --workspace=@mint/api && npm run build --workspace=@mint/web",
+    "dev:api": "npm run dev --workspace=@mint/api",
+    "dev:worker": "npm run worker --workspace=@mint/api",
+    "dev:web": "npm run dev --workspace=@mint/web",
+    "db:migrate": "npm run db:migrate --workspace=@mint/api",
+    "db:seed": "npm run db:seed --workspace=@mint/api",
+    "test": "npm run test --workspace=@mint/shared && npm run test --workspace=@mint/api",
+    "typecheck": "npm run typecheck --workspace=@mint/shared && npm run typecheck --workspace=@mint/api && npm run typecheck --workspace=@mint/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

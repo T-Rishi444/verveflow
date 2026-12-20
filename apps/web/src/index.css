@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #f8f9fb;
+    color: #111827;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input,
+  select,
+  textarea {
+    transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #18181b;
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08);
+  }
+}
+
+@layer components {
+  .ui-card {
+    @apply bg-white border border-slate-200 rounded-xl;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ui-card-interactive {
+    @apply ui-card;
+  }
+  .ui-card-interactive:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.07);
+  }
+
+  /* Primary solid button (clean neutral dark — Vercel / Linear style) */
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs font-medium select-none disabled:opacity-50 disabled:pointer-events-none;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+    transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+  }
+
+  /* Secondary / AI subtle accent button (no neon gradients) */
+  .ui-btn-ai {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-medium select-none disabled:opacity-50 disabled:pointer-events-none;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  /* Secondary outline button */
+  .ui-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 text-xs font-medium select-none disabled:opacity-50 disabled:pointer-events-none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  /* Ghost icon button */
+  .ui-btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100;
+    transition: color 120ms ease, background-color 120ms ease;
+  }
+
+  .ui-input {
+    @apply w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 hover:border-slate-300;
+  }
+
+  .ui-label {
+    @apply block text-[11px] font-medium text-slate-600 mb-1.5;
+  }
+
+  .ui-skeleton {
+    @apply rounded-xl bg-slate-100 animate-pulse;
+  }
+}
+
+/* Subtle, restrained transitions */
+@keyframes ui-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fx-enter {
+  animation: ui-fade-in 0.18s ease-out both;
+}
+
+.fx-modal {
+  animation: ui-fade-in 0.16s ease-out both;
+}
+
+.fx-panel-right {
+  animation: ui-fade-in 0.16s ease-out both;
+}
+
+tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.nav-item {
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+/* Minimal custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Clean React Flow styling */
+.react-flow__node {
+  border-radius: 0.75rem;
+}
+
+.react-flow__controls {
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+}
+
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #475569 !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.react-flow__minimap {
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.react-flow__edge-text {
+  font-family: "Inter", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+}
+
+.react-flow__edge-textbg {
+  rx: 4px;
+  ry: 4px;
+  fill: #ffffff !important;
+  fill-opacity: 1 !important;
+}
+
+.react-flow__handle {
+  transition: transform 120ms ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-enter,
+  .fx-modal,
+  .fx-panel-right {
+    animation: none !important;
+  }
+}
